@@ -1,0 +1,129 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BASE */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+    border-bottom: 2px solid #d4af37;
+}
+
+header h1 {
+    color: #d4af37;
+}
+
+/* TIMELINE */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+/* LÍNEA CENTRAL */
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: #d4af37;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* EVENTOS */
+.card {
+    padding: 20px;
+    position: relative;
+    width: 50%;
+}
+
+/* IZQUIERDA */
+.card:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+/* DERECHA */
+.card:nth-child(even) {
+    left: 50%;
+}
+
+/* CONTENIDO */
+.card .content {
+    background: #020617;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(212,175,55,0.3);
+    transition: 0.3s;
+}
+
+/* HOVER */
+.card .content:hover {
+    border-color: #d4af37;
+    transform: scale(1.03);
+}
+
+/* IMAGEN */
+.card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* TEXTO */
+.card h2 {
+    color: #d4af37;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+/* PUNTO */
+.card::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #d4af37;
+    border-radius: 50%;
+    top: 25px;
+    right: -8px;
+}
+
+/* AJUSTE DERECHA */
+.card:nth-child(even)::after {
+    left: -8px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+    .card {
+        width: 100%;
+        left: 0 !important;
+        text-align: left;
+        padding-left: 40px;
+    }
+
+    .timeline::after {
+        left: 20px;
+    }
+
+    .card::after {
+        left: 12px;
+    }
+}
